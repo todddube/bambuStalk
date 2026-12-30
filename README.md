@@ -1,9 +1,16 @@
 # bambuStalk
 
-Reviews and captures diagnostic status, errors and logs from a Bambu Lab A1 over the
-local network. Read-only: the only message it sends is a request for a full status report.
+A planned Mac app that records diagnostic history from Bambu Lab printers on the local
+network: an error timeline with context, problems the printer doesn't report, and
+exportable diagnostic bundles. Read-only: the only message it sends is a request for a
+full status report.
 
-## Status (2026-12-25)
+- [docs/SPEC.md](docs/SPEC.md): what the app will do
+- [docs/RESEARCH.md](docs/RESEARCH.md): existing tools and why this is different
+
+The app isn't built yet. `bambustalk.py` is a working prototype for one printer.
+
+## Prototype status (2026-12-30)
 
 Working:
 - Printer found on the LAN and its TLS certificate verified against Bambu's CA
@@ -16,6 +23,7 @@ Next steps:
 1. Store the access code (below) and run a first capture
 2. Write down the errors being seen: code or wording, and when they happen
 3. Leave a capture running during a print to catch intermittent errors
+4. Settle the open questions in the spec
 
 ## Printer
 

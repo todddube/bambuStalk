@@ -2,7 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-bambuStalk captures diagnostic status and errors from a Bambu Lab A1 over local MQTT.
+bambuStalk will be a Mac app that records diagnostic history from any Bambu Lab printer
+over local MQTT. `docs/SPEC.md` is the product spec and `docs/RESEARCH.md` the landscape;
+read both before proposing features. Only the Python prototype exists so far.
 See `README.md` for setup, run commands and what is still untested. The user's own printer
 details are in `printer.local.md`, which is ignored by git.
 
@@ -30,7 +32,9 @@ There are no automated tests or lint setup yet.
   `check_identity` compares the serial before the access code is sent.
 - **State:** the A1 sends partial updates, so each `print` object is merged into the last
   known state. Never treat a single message as complete.
-- **Error codes:** two sources, both formatted as uppercase hex. `hms[]` entries become
+- **Error codes:** two sources (layout per Bambu Studio's `DevHMS.cpp`: `attr` = module,
+  module number, part; `code` = severity in the high 16 bits, message number in the low).
+  Both are formatted as uppercase hex. `hms[]` entries become
   16 digits (`attr` + `code`); `print_error` becomes 8 digits. Both are looked up in
   `~/Library/Application Support/BambuStudio/hms/hms_en_<first 3 of serial>.json`.
 - **Discovery:** the printer broadcasts SSDP-style notices on UDP 2021 with its address,
