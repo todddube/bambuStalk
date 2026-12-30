@@ -55,7 +55,7 @@ README records what has been confirmed on real hardware versus untested.
 - Merge partial updates into full state; send `pushall` on connect and every few minutes,
   since some models send only changes.
 - Store every raw message (compressed, rotated, size-capped) plus extracted events in a
-  local database.
+  local database. How long each kind is kept is under "Data retention" below.
 - Record connection events too (dropped, reconnected, login refused). Wi-Fi and
   connection drops are a common hidden cause.
 
@@ -108,7 +108,7 @@ redacted unless the owner opts in. Made for forums, GitHub issues, or Bambu supp
 
 ## Technical direction
 
-- **Native Swift/SwiftUI**, macOS 14+ (to be confirmed). Network.framework for TLS,
+- **Native Swift/SwiftUI**, macOS 27 or later. Network.framework for TLS,
   a small MQTT 3.1.1 client or a maintained Swift package, SQLite for events,
   Keychain for access codes.
 - **Certificates:** verify against Bambu's CA, then check the certificate names the
@@ -122,15 +122,34 @@ redacted unless the owner opts in. Made for forums, GitHub issues, or Bambu supp
   integration tests. (Bambu Bar's mock fleet shows the approach.)
 - **Distribution:** signed and notarized download; App Store optional later.
 
+## Data retention
+
+Default settings, all adjustable in Settings. Sizes are estimates until real captures
+are measured.
+
+| What | Kept | Why |
+|---|---|---|
+| Error timeline, detected problems, print history | Forever | The diagnostic value; tiny (kilobytes per print) |
+| Raw messages around each serious error or detected problem (10 minutes before and after) | 1 year | Lets an old incident be re-examined in full |
+| Incidents the owner pins or exports | Forever | Owner chose to keep them |
+| All other raw messages | 30 days | Enough to look back at a recent print in detail |
+| Overall cap on raw data | 2 GB | Oldest unpinned raw data is removed first; events are never removed by the cap |
+
+Rough size: a printing printer sends about one message a second, which compresses to
+roughly 10 MB a day per printer, so 30 days of continuous printing is about 300 MB.
+"Delete all data for this printer" is always available.
+
 ## Decisions
 
 - **Licence:** MIT (2026-12-30).
 - **Error texts:** Bambu Studio cache, then wiki link; nothing bundled (2026-12-30).
+- **macOS:** 27 or later (2026-12-30).
+- **Independence:** bambuStalk talks to printers directly and doesn't read from Bambu Bar
+  or other tools (2026-12-30).
+- **Cloud mode:** the owner reports the A1 answers local logins in cloud mode; its port
+  8883 is open. Still to be confirmed by the first capture (2026-12-30).
+- **Retention:** defaults as in "Data retention" (2026-12-30).
 
 ## Open questions
 
-1. Does the A1 answer local logins in cloud mode, or does it need LAN mode? (First
-   capture will tell.)
-2. Minimum macOS version.
-3. Should bambuStalk read from Bambu Bar or other tools, or stay fully independent?
-4. How much raw history to keep by default.
+1. Confirm cloud-mode logins on the A1, then on other models as owners report them.
