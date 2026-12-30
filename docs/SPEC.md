@@ -113,18 +113,24 @@ redacted unless the owner opts in. Made for forums, GitHub issues, or Bambu supp
   Keychain for access codes.
 - **Certificates:** verify against Bambu's CA, then check the certificate names the
   expected serial; pin its fingerprint after first use.
-- **Error texts:** prefer the owner's Bambu Studio cache; ship a fallback set generated
-  at build time. Note Bambu Studio is AGPL-3.0: copying its files into this repo has
-  licence consequences, so decide on a source and licence before bundling.
+- **Error texts (decided 2026-12-30):** read the dictionary Bambu Studio has already
+  downloaded on this Mac (`~/Library/Application Support/BambuStudio/hms/`). Codes it
+  doesn't have are shown as codes with a link to Bambu's wiki. Nothing from Bambu Studio
+  (AGPL-3.0) or Bambu's error service is copied into this repo or bundled with the app.
+  If Bambu Studio isn't installed, the app says so and explains what's missing.
 - **Testing:** recorded real reports per model, replayed in tests; a mock printer for
   integration tests. (Bambu Bar's mock fleet shows the approach.)
 - **Distribution:** signed and notarized download; App Store optional later.
+
+## Decisions
+
+- **Licence:** MIT (2026-12-30).
+- **Error texts:** Bambu Studio cache, then wiki link; nothing bundled (2026-12-30).
 
 ## Open questions
 
 1. Does the A1 answer local logins in cloud mode, or does it need LAN mode? (First
    capture will tell.)
 2. Minimum macOS version.
-3. Licence for this repo, and the source of bundled error texts.
-4. Should bambuStalk read from Bambu Bar or other tools, or stay fully independent?
-5. How much raw history to keep by default.
+3. Should bambuStalk read from Bambu Bar or other tools, or stay fully independent?
+4. How much raw history to keep by default.

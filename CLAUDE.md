@@ -22,6 +22,8 @@ There are no automated tests or lint setup yet.
   Don't print it, log it, or ask for it in chat.
 - This repo is public. Keep serials, IP addresses, printer names and captures out of tracked
   files.
+- The repo is MIT. Never copy files from Bambu Studio (AGPL-3.0) or Bambu's error service
+  into it; error texts are read at runtime from the local Bambu Studio cache.
 
 ## How it works
 

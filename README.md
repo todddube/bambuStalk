@@ -63,3 +63,7 @@ network details, so check them before sharing.
 
 - Errors that cleared before a capture started may not appear.
 - Bambu Studio's recent logs are named as encrypted (`_enc.log`, `.log.enc`) and are not used.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Not affiliated with or endorsed by Bambu Lab.
